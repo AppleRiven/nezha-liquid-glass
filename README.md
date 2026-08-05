@@ -44,10 +44,10 @@ cp .env.example .env
 # edit .env: set NezhaBaseUrl + NezhaAuth (Bearer token from Nezha admin)
 
 python3 server.py
-# → http://127.0.0.1:4123
+# → http://127.0.0.1:6123
 ```
 
-Open http://127.0.0.1:4123 — the index renders the server list. The detail
+Open http://127.0.0.1:6123 — the index renders the server list. The detail
 page is at `/instance/<server-id>` (or by UUID).
 
 ### systemd (recommended)
@@ -82,18 +82,18 @@ sudo systemctl enable --now nezha-liquid-glass
 Serve the theme at the site root and keep the Nezha backend on its own paths:
 
 ```nginx
-location = /            { proxy_pass http://127.0.0.1:4123/; }
-location = /app.css     { proxy_pass http://127.0.0.1:4123/app.css; }
-location = /app.js      { proxy_pass http://127.0.0.1:4123/app.js; }
-location = /detail.js   { proxy_pass http://127.0.0.1:4123/detail.js; }
-location /instance/     { proxy_pass http://127.0.0.1:4123; }
-location /assets/       { proxy_pass http://127.0.0.1:4123; }
+location = /            { proxy_pass http://127.0.0.1:6123/; }
+location = /app.css     { proxy_pass http://127.0.0.1:6123/app.css; }
+location = /app.js      { proxy_pass http://127.0.0.1:6123/app.js; }
+location = /detail.js   { proxy_pass http://127.0.0.1:6123/detail.js; }
+location /instance/     { proxy_pass http://127.0.0.1:6123; }
+location /assets/       { proxy_pass http://127.0.0.1:6123; }
 
 # API: the server natively accepts both `/api/*` and `/theme-api/*` prefixes,
 # so no rewrite is needed. Keep the legacy rewrite only if you must preserve
 # the old nginx configuration:
 location /theme-api/ {
-    proxy_pass http://127.0.0.1:4123;
+    proxy_pass http://127.0.0.1:6123;
 }
 ```
 
@@ -113,7 +113,7 @@ location /theme-api/ {
 | `NEXT_PUBLIC_Footer` | auto | Footer text |
 | `NEXT_PUBLIC_Wallpaper` | picsum URL | Comma-separated URLs; empty = off |
 | `NEXT_PUBLIC_WallpaperRotateMinutes` | `10` | Wallpaper rotation |
-| `PORT` / `HOSTNAME` | `4123` / `127.0.0.1` | Listen address |
+| `PORT` / `HOSTNAME` | `6123` / `127.0.0.1` | Listen address |
 | `TRAFFIC_SNAPSHOT_SECONDS` | `600` | Traffic snapshot cadence |
 | `TRAFFIC_RETENTION_DAYS` | `45` | Snapshot retention |
 

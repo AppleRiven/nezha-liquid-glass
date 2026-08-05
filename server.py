@@ -52,7 +52,7 @@ _auth = env("NezhaAuth", "")
 if _auth.lower().startswith("bearer "):
     TOKEN = _auth[7:].strip()
 
-PORT = int(env("PORT", "4123"))
+PORT = int(env("PORT", "6123"))
 HOSTNAME = env("HOSTNAME", "127.0.0.1")
 
 SITE_TITLE = env("NEXT_PUBLIC_CustomTitle", "Server Status")
