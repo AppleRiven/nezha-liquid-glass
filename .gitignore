@@ -1,0 +1,20 @@
+# --- secrets & runtime state (never commit) ---
+.env
+traffic.db.json
+
+# --- backups from live iteration ---
+*.bak-*
+*.bak
+*.orig
+
+# --- python ---
+__pycache__/
+*.pyc
+*.pyo
+
+# --- editors / OS ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{TITLE}} · {{DESC}}</title>
+<meta name="theme-color" content="#7788f8">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=11">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="aurora a"></div><div class="aurora b"></div>
+<main>
+<header class="glass top">
+  <div class="brand">
+    <div class="logo"><img src="/assets/logo.svg?v=11" alt="{{TITLE}}"></div>
+    <div><b>{{TITLE}}</b><small>{{DESC}}</small></div>
+  </div>
+  <div class="head-actions">
+    <button id="theme" title="切换明暗">◐</button>
+    <button id="view" title="切换视图">▦</button>
+    {{DASHBOARD_HTML}}
+  </div>
+</header>
+<section id="summary" class="summary"></section>
+<section class="glass controls">
+  <div class="search"><span>⌕</span><input id="q" placeholder="搜索服务器…"></div>
+  <div id="filters" class="pills">
+    <button data-filter="all" class="active">全部</button>
+    <button data-filter="online">在线</button>
+    <button data-filter="offline">离线</button>
+  </div>
+  <select id="sort">
+    <option value="index">默认排序</option>
+    <option value="cpu">CPU 高到低</option>
+    <option value="mem">内存高到低</option>
+    <option value="disk">磁盘高到低</option>
+    <option value="net">网络高到低</option>
+    <option value="name">名称</option>
+  </select>
+</section>
+<section class="glass data">
+  <div id="status" class="status">正在连接实时数据…</div>
+  <div id="list"></div>
+</section>
+<footer>{{FOOTER}}</footer>
+</main>
+<script>window.THEME_CONFIG={{CFG_JSON}};</script>
+<script src="/app.js"></script>
+</body>
+</html>

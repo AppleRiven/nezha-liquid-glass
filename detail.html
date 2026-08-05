@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>服务器详情 · {{TITLE}}</title>
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=9">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="aurora a"></div><div class="aurora b"></div>
+<main class="detail-shell">
+<header class="glass top">
+  <div class="brand">
+    <a class="back" href="/" title="返回">←</a>
+    <div class="logo"><img src="/assets/logo.svg?v=9" alt="{{TITLE}}"></div>
+    <div><b>服务器详情</b><small>{{DESC}}</small></div>
+  </div>
+  <div class="head-actions">
+    <button id="theme" title="切换明暗">◐</button>
+    {{DASHBOARD_HTML}}
+  </div>
+</header>
+<div id="detailStatus" class="glass status detail-status">正在读取服务器详情…</div>
+<div id="detail"></div>
+<footer>{{FOOTER}}</footer>
+</main>
+<script>window.THEME_CONFIG={{CFG_JSON}};</script>
+<script src="/detail.js"></script>
+</body>
+</html>

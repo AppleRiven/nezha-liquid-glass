@@ -1,0 +1,20 @@
+[Unit]
+Description=Nezha Liquid Glass dashboard
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nezha-liquid-glass
+ExecStart=/usr/bin/python3 /opt/nezha-liquid-glass/server.py
+Restart=always
+RestartSec=3
+# Hardening (adjust to your environment):
+# - traffic.db.json is written by the server; if you enable ProtectSystem=strict,
+#   whitelist the file explicitly:
+# ReadOnlyPaths=/opt/nezha-liquid-glass
+# ReadWritePaths=/opt/nezha-liquid-glass/traffic.db.json
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
